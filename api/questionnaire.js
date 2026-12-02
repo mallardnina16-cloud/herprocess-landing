@@ -45,18 +45,23 @@ module.exports = async (req, res) => {
   const results = { saved: false, emailed: false };
 
   try {
+    const key = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
+    const headers = { apikey: key, "content-type": "application/json", prefer: "return=minimal" };
+    // Ancienne clé service_role (JWT « eyJ… ») : aussi dans Authorization.
+    // Nouvelle clé secrète (« sb_secret_… ») : uniquement dans apikey.
+    if (key.startsWith("eyJ")) headers.authorization = `Bearer ${key}`;
     const r = await fetch(`${SUPABASE_URL}/rest/v1/discovery_responses`, {
       method: "POST",
-      headers: {
-        apikey: process.env.SUPABASE_SERVICE_ROLE_KEY,
-        authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
-        "content-type": "application/json",
-        prefer: "return=minimal",
-      },
+      headers,
       body: JSON.stringify(row),
     });
     results.saved = r.ok;
-    if (!r.ok) console.error("Supabase", r.status, await r.text());
+    if (!r.ok) {
+      const t = await r.text();
+      console.error("Supabase", r.status, t);
+      results.supabase_status = r.status;
+      try { results.supabase_code = JSON.parse(t).code || null; } catch { /* ignore */ }
+    }
   } catch (e) {
     console.error("Supabase", e);
   }
@@ -76,7 +81,7 @@ module.exports = async (req, res) => {
   try {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { "content-type": "application/json", authorization: `Bearer ${process.env.RESEND_API_KEY}` },
+      headers: { "content-type": "application/json", authorization: `Bearer ${(process.env.RESEND_API_KEY || "").trim()}` },
       body: JSON.stringify({
         from: "Her Process <onboarding@resend.dev>",
         to: [COACH_EMAIL],
