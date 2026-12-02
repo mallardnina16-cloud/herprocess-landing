@@ -60,22 +60,22 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --wine:#3E070C; --wine-deep:#2A0407; --cream:#F7F1EA; --paper:#FCFAF6; --ink:#221715;
+  --wine:#3E070C; --wine-deep:#2A0407; --cream:#F7F1EA; --paper:#FCFAF6; --ink:#211B1B; --taupe:#6B5A52;
   --sand:#E4D9C8; --pink:#E9DCCB; --pink-soft:#D9CBB8; --rose:#8A1019;
   --wrap:1080px; --pad:20px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Figtree',sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:'Poppins',sans-serif;margin:0}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0}
 p{margin:0}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
-.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
+.eyebrow{font-family:'Figtree',sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
 .on-dark .eyebrow,.eyebrow.on-dark{color:var(--pink-soft)}
 .h2{font-weight:800;font-size:clamp(32px,6vw,50px);line-height:1.05;letter-spacing:-.02em;color:var(--wine);text-wrap:balance}
 .lead{font-size:clamp(17px,2.2vw,19px);max-width:640px}
@@ -93,55 +93,59 @@ section{padding:72px 0}
 /* Header */
 .top{position:sticky;top:0;z-index:10;background:rgba(62,7,12,.96);backdrop-filter:blur(8px);color:var(--cream)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Poppins',sans-serif;font-weight:700;font-size:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:16px}
 .brand img{width:36px;height:36px;border-radius:9px}
 .top .btn{min-height:42px;padding:9px 18px;font-size:14.5px}
 
 /* Hero */
-.hero{background:var(--wine);color:var(--cream);padding:56px 0 72px}
-.hero .wrap{display:flex;flex-direction:column;gap:26px}
-.hero h1{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--pink-soft);line-height:1.6}
-.hero .display{font-family:'Poppins',sans-serif;font-weight:800;font-size:clamp(42px,9vw,84px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+.hero{background:var(--wine);color:var(--cream);padding:24px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+.hero-text{display:flex;flex-direction:column;gap:22px}
+.hero-photo{margin:0}
+.hero-photo img{width:100%;height:300px;object-fit:cover;object-position:25% 20%;border-radius:18px}
+.hero h1{font-family:'Figtree',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--pink-soft);line-height:1.6}
+.hero .display{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(36px,6vw,62px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
 .hero .display span{color:var(--pink)}
-.hero .question{font-family:'Poppins',sans-serif;font-weight:600;font-size:clamp(19px,2.6vw,24px);line-height:1.4;max-width:640px}
+.hero .question{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(19px,2.6vw,24px);line-height:1.4;max-width:640px}
 .hero .lead{color:var(--cream)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.hero-note{font-size:14px;color:var(--pink-soft)}
+.hero-note{font-size:14px;color:var(--pink-soft);max-width:340px;line-height:1.45}
+.cta-note{font-size:14px;color:var(--taupe);margin-top:10px}
 
 /* CTA band */
-.band{background:var(--wine);color:var(--cream);padding:26px 0}
+.band{background:var(--rose);color:var(--cream);padding:26px 0}
 .band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-.band p{font-family:'Poppins',sans-serif;font-weight:700;font-size:20px}
+.band p{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px}
 
 /* Pour qui */
 .cards{display:grid;grid-template-columns:1fr;gap:12px;margin-top:8px}
 .card{background:var(--cream);border-radius:14px;padding:18px 20px}
 .gains{display:grid;grid-template-columns:1fr;gap:28px;margin-top:8px}
-.gains h3{font-size:21px;color:var(--wine);margin-bottom:6px}
+.gains h3{font-size:21px;color:var(--rose);margin-bottom:6px}
 .gains li{padding:12px 0;border-bottom:1px solid var(--sand)}
 .gains li:last-child{border-bottom:0}
 ul.clean{list-style:none;margin:0;padding:0}
-.wink{font-family:'Poppins',sans-serif;font-weight:700;font-size:clamp(20px,3vw,26px);line-height:1.35;color:var(--wine)}
+.wink{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(20px,3vw,26px);line-height:1.35;color:var(--wine)}
 .wink span{color:var(--rose)}
 .divider{border:0;border-top:1px solid var(--sand);margin:56px 0}
 
 /* Histoire */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .duo figure{margin:0;display:flex;flex-direction:column;gap:8px}
-.duo figcaption{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--wine)}
+.duo figcaption{font-family:'Figtree',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
 .duo video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:var(--ink)}
 .story{display:flex;flex-direction:column;gap:14px}
-.story .mission{font-family:'Poppins',sans-serif;font-weight:600;font-size:19px;line-height:1.45;color:var(--wine)}
+.story .mission{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:19px;line-height:1.45;color:var(--wine)}
 .story-grid{display:grid;grid-template-columns:1fr;gap:32px;align-items:start}
 
 /* Accompagnement */
-.steps{list-style:none;margin:8px 0 0;padding:0;border-bottom:2px solid var(--wine)}
-.step{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:20px 0;border-top:2px solid var(--wine)}
-.step .num{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--wine);padding-top:3px}
+.steps{list-style:none;margin:8px 0 0;padding:0;border-bottom:2px solid var(--rose)}
+.step{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:20px 0;border-top:2px solid var(--rose)}
+.step .num{font-family:'Figtree',sans-serif;font-weight:700;font-size:15px;color:var(--rose);padding-top:3px}
 .step h3{font-size:19px;margin-bottom:4px}
 .step.key{background:var(--cream);padding:22px 16px 22px 0}
 .step.key .num{padding-left:12px}
-.step .tag{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin-bottom:6px}
+.step .tag{font-family:'Figtree',sans-serif;font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin-bottom:6px}
 .step .why{margin-top:8px;font-weight:600;color:var(--wine)}
 .formats{display:grid;grid-template-columns:1fr;gap:12px;margin-top:8px}
 .format{background:var(--cream);border-radius:14px;padding:20px}
@@ -152,9 +156,9 @@ ul.clean{list-style:none;margin:0;padding:0}
 .phases{display:grid;grid-template-columns:1fr;gap:12px;margin-top:8px}
 .phase{border-radius:16px;padding:22px;background:var(--paper);display:flex;flex-direction:column;gap:8px}
 .phase.first{background:var(--wine);color:var(--cream)}
-.phase .big{font-family:'Poppins',sans-serif;font-weight:800;font-size:34px;line-height:1;color:var(--wine)}
+.phase .big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:32px;line-height:1;color:var(--rose)}
 .phase.first .big{color:var(--cream)}
-.phase .small{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--wine)}
+.phase .small{font-family:'Figtree',sans-serif;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
 .phase.first .small{color:var(--pink-soft)}
 .phase h3{font-size:19px;margin-top:6px}
 .phase .deduct{font-weight:600;color:var(--pink-soft)}
@@ -166,12 +170,12 @@ ul.clean{list-style:none;margin:0;padding:0}
 .stories{display:grid;grid-template-columns:1fr;gap:40px;margin-top:8px}
 .story-card{display:flex;flex-direction:column;gap:12px}
 .story-card img{width:100%;height:auto;border-radius:14px;background:var(--cream)}
-.who{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--wine)}
+.who{font-family:'Figtree',sans-serif;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
 .naima{background:var(--wine);color:var(--cream)}
 .naima .h2{color:var(--cream)}
 .naima-grid{display:grid;grid-template-columns:1fr;gap:24px;margin-top:8px;align-items:start}
 .naima figure{margin:0;display:flex;flex-direction:column;gap:8px}
-.naima figcaption{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--pink-soft)}
+.naima figcaption{font-family:'Figtree',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--pink-soft)}
 .naima video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#000}
 .naima img{width:100%;height:auto;border-radius:14px;background:#000}
 .naima .context{display:flex;flex-direction:column;gap:14px}
@@ -184,9 +188,9 @@ ul.clean{list-style:none;margin:0;padding:0}
 /* FAQ */
 .faq details{border-top:1px solid var(--sand);padding:18px 0}
 .faq details:last-child{border-bottom:1px solid var(--sand)}
-.faq summary{cursor:pointer;list-style:none;font-family:'Poppins',sans-serif;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary{cursor:pointer;list-style:none;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:16px;align-items:center}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-family:'Inter',sans-serif;font-weight:500;font-size:24px;color:var(--wine);flex-shrink:0}
+.faq summary::after{content:"+";font-family:'Figtree',sans-serif;font-weight:500;font-size:24px;color:var(--rose);flex-shrink:0}
 .faq details[open] summary::after{content:"–"}
 .faq details p{margin-top:10px;max-width:720px}
 
@@ -214,7 +218,10 @@ footer p+p{margin-top:4px;opacity:.85}
 @media (min-width:980px){
   .story-grid{grid-template-columns:5fr 6fr;gap:56px}
   .naima-grid{grid-template-columns:1fr 1fr 1fr}
-  .hero{padding:88px 0 104px}
+  .hero{padding:72px 0 96px}
+  .hero-grid{grid-template-columns:6fr 5fr;gap:56px}
+  .hero-photo{order:2}
+  .hero-photo img{height:auto;aspect-ratio:912/900;max-height:560px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -231,13 +238,18 @@ footer p+p{margin-top:4px;opacity:.85}
 <main id="top">
 
 <section class="hero">
-  <div class="wrap">
-    <h1>Coaching sportif &amp; nutrition pour femmes · Lille et à distance</h1>
-    <p class="display">Te plaire aujourd'hui.<br><span>Prendre soin de toi pour demain.</span></p>
-    <p class="question">Tu veux prendre soin de toi, mais tu ne sais pas comment faire tenir le sport et l'alimentation dans ton quotidien ?</p>
-    <p class="lead">Je t'aide à comprendre quoi faire et je t'accompagne pour y arriver, avec un suivi adapté à ta réalité, en présentiel à Lille ou en visio.</p>
-    <div class="hero-cta">
-      <a class="btn btn-light" href="/decouverte.html">Réserve ton bilan découverte</a>
+  <div class="wrap hero-grid">
+    <figure class="hero-photo">
+      <img src="/photos/nina-coaching.jpg" alt="Nina pendant une séance de coaching au studio" width="912" height="900">
+    </figure>
+    <div class="hero-text">
+      <h1>Coaching sportif &amp; nutrition pour femmes · Lille et à distance</h1>
+      <p class="display">Te plaire aujourd'hui.<br><span>Prendre soin de toi pour demain.</span></p>
+      <p class="lead">Tu veux prendre soin de toi, mais tu ne sais pas comment faire tenir le sport et l'alimentation dans ton quotidien ? Je t'accompagne, en présentiel à Lille ou en visio.</p>
+      <div class="hero-cta">
+        <a class="btn btn-light" href="/decouverte.html">Réserve ton bilan découverte</a>
+        <p class="hero-note">Quelques questions pour préparer notre échange, puis tu choisis ton rendez-vous.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -245,7 +257,7 @@ footer p+p{margin-top:4px;opacity:.85}
 <section id="pour-qui">
   <div class="wrap">
     <div class="stack">
-      <p class="eyebrow">01 — Pour qui</p>
+      <p class="eyebrow">Pour qui</p>
       <h2 class="h2">C'est pour toi si…</h2>
       <ul class="clean cards">
         <li class="card">Tu as déjà tenté des changements sans vrais résultats, ou tu as repris les kilos perdus.</li>
@@ -253,13 +265,13 @@ footer p+p{margin-top:4px;opacity:.85}
         <li class="card">Tu n'as jamais vraiment fait de sport et tu ne sais pas par où commencer.</li>
         <li class="card">Ton agenda est plein et tu passes toujours après tout le monde.</li>
         <li class="card">Tu es prête à changer certaines habitudes.</li>
-        <li class="card">Tu es prête à te prioriser.</li>
+        <li class="card">Tu as envie de retrouver du temps pour toi.</li>
       </ul>
     </div>
     <hr class="divider">
     <div class="stack">
       <p class="eyebrow">Ce que tu y gagnes</p>
-      <h2 class="h2">Un investissement sur toi.</h2>
+      <h2 class="h2">Ce qu'on va travailler ensemble.</h2>
       <div class="gains">
         <div>
           <h3>Aujourd'hui</h3>
@@ -303,7 +315,7 @@ footer p+p{margin-top:4px;opacity:.85}
       </figure>
     </div>
     <div class="story">
-      <p class="eyebrow">02 — Pourquoi j'ai créé Her Process</p>
+      <p class="eyebrow">Pourquoi j'ai créé Her Process</p>
       <h2 class="h2">J'ai été à ta place.</h2>
       <p>J'ai moi-même connu les pertes et les reprises de poids, jusqu'à dépasser les 100 kilos. Moi qui adorais la mode, je ne m'habillais plus que pour me cacher. J'évitais les miroirs parce que je ne me reconnaissais plus.</p>
       <p>J'ai repris le sport et changé mon alimentation, avec des progrès, mais aussi des restrictions et des périodes où je perdais ma régularité. Petit à petit, j'ai appris à comprendre les besoins de mon corps. C'est ce qui m'a permis d'installer de nouvelles habitudes et de retrouver le plaisir de manger et de m'entraîner.</p>
@@ -316,9 +328,9 @@ footer p+p{margin-top:4px;opacity:.85}
 
 <section id="accompagnement" style="padding-top:0">
   <div class="wrap stack">
-    <p class="eyebrow">03 — L'accompagnement</p>
-    <h2 class="h2">On part de ta réalité.</h2>
-    <p class="lead">Rien n'est fait au hasard. Avant de changer quoi que ce soit, on observe où tu en es vraiment.</p>
+    <p class="eyebrow">L'accompagnement</p>
+    <h2 class="h2">Je commence par connaître tes habitudes.</h2>
+    <p class="lead">Avant de changer quoi que ce soit, j'observe où tu en es vraiment.</p>
     <ol class="steps">
       <li class="step">
         <span class="num">01</span>
@@ -332,8 +344,8 @@ footer p+p{margin-top:4px;opacity:.85}
         <div>
           <p class="tag">Ce qui fait la différence</p>
           <h3>10 jours d'observation</h3>
-          <p>Avant de commencer l'accompagnement, tu manges comme d'habitude et tu notes tes repas dans l'application, sans rien compter ni rien changer.</p>
-          <p class="why">Pourquoi ? Pour situer plus précisément où en est ton métabolisme, et pour que tes premiers changements partent de tes vraies habitudes, au lieu d'un plan théorique qui ne tiendra pas.</p>
+          <p>Tu notes tes repas dans l'application, sans changer tes habitudes. Ces 10 jours ont lieu avant le début de tes 3 mois d'accompagnement.</p>
+          <p class="why">Ces 10 jours m'aident à comprendre tes habitudes et à préparer tes premiers objectifs alimentaires. Nous les affinons ensuite au fil du suivi.</p>
         </div>
       </li>
       <li class="step">
@@ -354,10 +366,37 @@ footer p+p{margin-top:4px;opacity:.85}
         <span class="num">05</span>
         <div>
           <h3>Le bilan du lundi</h3>
-          <p>Chaque lundi, on fait le point sur ta semaine : ce qui a été facile, ce qui a coincé, ton énergie, tes progrès. Puis on ajuste tes séances et ton alimentation pour la semaine qui vient.</p>
+          <p>Chaque lundi, on fait le point sur ta semaine : ce qui a été facile, ce qui a coincé, ton énergie, tes progrès. Puis on ajuste, si nécessaire, tes séances et ton alimentation pour la semaine qui vient.</p>
         </div>
       </li>
     </ol>
+  </div>
+</section>
+
+<section id="en-pratique" class="start">
+  <div class="wrap stack">
+    <p class="eyebrow">En pratique</p>
+    <h2 class="h2">Comment ça se passe concrètement.</h2>
+    <div class="phases">
+      <div class="phase first">
+        <p class="big">3 mois</p>
+        <p class="small">puis au mois</p>
+        <h3>L'engagement</h3>
+        <p>3 mois pour installer de nouvelles habitudes et les voir tenir. Ensuite, tu peux continuer mois par mois.</p>
+      </div>
+      <div class="phase">
+        <p class="big">Ensemble</p>
+        <p class="small">au bilan découverte</p>
+        <h3>Ton format</h3>
+        <p>Au bilan, nous choisissons ensemble le nombre de séances et le format qui te conviennent : au studio, en salle ou en visio.</p>
+      </div>
+      <div class="phase">
+        <p class="big">Sur mesure</p>
+        <p class="small">selon ta formule</p>
+        <h3>Le tarif</h3>
+        <p>Il dépend du nombre de séances et du format. Je te le présente pendant le bilan, une fois que je connais ta situation.</p>
+      </div>
+    </div>
     <div class="formats">
       <div class="format">
         <h3>En présentiel, à Lille</h3>
@@ -368,50 +407,22 @@ footer p+p{margin-top:4px;opacity:.85}
         <p>Chez toi ou dans ta salle de sport. J'adapte ton programme au matériel que tu as, même sans machine. Le suivi est le même.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="commencer" class="start">
-  <div class="wrap stack">
-    <p class="eyebrow">04 — Comment on commence</p>
-    <h2 class="h2">Ton premier pas : le bilan découverte.</h2>
-    <div class="phases">
-      <div class="phase first">
-        <p class="big">1 heure</p>
-        <p class="small">le premier rendez-vous</p>
-        <h3>1. Le bilan découverte</h3>
-        <p>On parle de ta vie, pas seulement de ton objectif : ce que tu veux changer, ce que tu as déjà essayé, ce qui est difficile à tenir. Et on fait ton bilan de mobilité et d'aptitude physique.</p>
-      </div>
-      <div class="phase">
-        <p class="big">10 jours</p>
-        <p class="small">juste après</p>
-        <h3>2. L'observation</h3>
-        <p>Tu manges comme d'habitude et tu notes tes repas. Ça me permet de situer plus précisément où en est ton métabolisme et de partir de ta réalité.</p>
-      </div>
-      <div class="phase">
-        <p class="big">3 mois</p>
-        <p class="small">puis au mois</p>
-        <h3>3. L'accompagnement</h3>
-        <p>Un engagement de 3 mois : le temps d'installer de nouvelles habitudes et de les voir tenir. Ensuite, tu peux continuer mois par mois.</p>
-      </div>
-    </div>
-    <h3 style="font-size:21px;color:var(--wine);margin-top:20px">Ce qui est inclus</h3>
+    <h3 style="font-size:21px;color:var(--rose);margin-top:20px">Ce qui est inclus</h3>
     <ul class="clean included">
-      <li>Tes séances, en présentiel à Lille (studio privé ou salle) ou en visio</li>
+      <li>Tes séances, au studio, en salle ou en visio</li>
       <li>Un programme d'entraînement personnalisé</li>
       <li>Des repères alimentaires personnalisés</li>
       <li>Le guide alimentaire : conseils, astuces et recettes</li>
       <li>L'application Her Process et le suivi au quotidien</li>
       <li>Le bilan du lundi, chaque semaine</li>
     </ul>
-    <p class="price-note">Le tarif dépend de ta formule (nombre de séances, en présentiel ou en visio). On le construit ensemble pendant le bilan, une fois que je connais ta situation.</p>
-    <div><a class="btn btn-wine" href="/decouverte.html">Réserve ton bilan découverte</a></div>
+    <div><a class="btn btn-wine" href="/decouverte.html">Réserve ton bilan découverte</a><p class="cta-note">Quelques questions pour préparer notre échange, puis tu choisis ton rendez-vous.</p></div>
   </div>
 </section>
 
 <section id="temoignages">
   <div class="wrap stack">
-    <p class="eyebrow">05 — Elles l'ont fait</p>
+    <p class="eyebrow">Elles l'ont fait</p>
     <h2 class="h2">Des vies chargées, comme la tienne.</h2>
     <div class="stories">
       <article class="story-card">
@@ -430,7 +441,7 @@ footer p+p{margin-top:4px;opacity:.85}
 
 <section id="naima" class="naima">
   <div class="wrap stack">
-    <p class="eyebrow on-dark">06 — Naïma · pas de poids à perdre, juste se sentir bien</p>
+    <p class="eyebrow on-dark">Naïma · pas de poids à perdre, juste se sentir bien</p>
     <h2 class="h2">« Ça fait du bien de se regarder dans le miroir. »</h2>
     <div class="naima-grid">
       <figure>
@@ -452,7 +463,7 @@ footer p+p{margin-top:4px;opacity:.85}
 
 <section id="resultats">
   <div class="wrap stack">
-    <p class="eyebrow">07 — Résultats réels, sans retouche</p>
+    <p class="eyebrow">Résultats réels, sans retouche</p>
     <h2 class="h2">Chacune son objectif.</h2>
     <div class="results">
       <figure>
@@ -487,8 +498,9 @@ footer p+p{margin-top:4px;opacity:.85}
   <div class="wrap">
     <p class="eyebrow on-dark">On commence ?</p>
     <h2 class="h2">Ton premier pas, c'est une heure ensemble.</h2>
-    <p>Réserve ton bilan découverte. On fait le point, on fait ton bilan de mobilité, et je te propose la formule qui te correspond, en présentiel à Lille ou en visio.</p>
+    <p>Réserve ton bilan découverte. On fait le point, on fait ton bilan de mobilité, et on choisit ensemble la formule qui te correspond.</p>
     <a class="btn btn-light" href="/decouverte.html">Réserve ton bilan découverte</a>
+    <p class="hero-note">Quelques questions pour préparer notre échange, puis tu choisis ton rendez-vous.</p>
   </div>
 </section>
 

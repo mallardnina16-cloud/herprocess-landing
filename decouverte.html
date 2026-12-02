@@ -3,222 +3,230 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Her Process · Découverte</title>
+<title>Her Process · Ton bilan découverte</title>
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://www.herprocess.fr/decouverte.html">
 <link rel="icon" type="image/png" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --cherry-deep: #17080a;
-    --cherry: #4b1616;
-    --cherry-light: #6e2020;
-    --pink: #e8879c;
-    --pink-soft: #e7b7bc;
-    --cream: #f7ede8;
-    --white: #ffffff;
-    --line: rgba(247,237,232,0.16);
-  }
-
-  *{ box-sizing: border-box; }
-
-  @media (prefers-reduced-motion: reduce){
-    *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
-  }
-
-  html, body{
-    margin: 0;
-    padding: 0;
-    background: radial-gradient(120% 90% at 50% -10%, var(--cherry) 0%, var(--cherry-deep) 55%, #0d0405 100%);
-    color: var(--cream);
-    font-family: 'Inter', sans-serif;
-    -webkit-font-smoothing: antialiased;
-    min-height: 100vh;
-  }
-
-  .wrap{
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 7vh 24px 10vh;
-  }
-
-  .placard{
-    text-align: center;
-    margin-bottom: 5vh;
-    opacity: 0;
-    animation: rise 0.9s ease-out forwards;
-  }
-
-  .placard .title{
-    margin: 0;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 600;
-    font-size: clamp(1.6rem, 5vw, 2.1rem);
-    letter-spacing: -0.01em;
-    color: var(--white);
-  }
-
-  .placard .role{
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 18px;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 500;
-    font-size: 0.72rem;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: var(--pink-soft);
-  }
-
-  .placard .role img{
-    width: 22px;
-    height: 22px;
-    border-radius: 6px;
-  }
-
-  /* Video framed like a keepsake */
-  .frame{
-    position: relative;
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    padding: 12px;
-    background: rgba(255,255,255,0.03);
-    backdrop-filter: blur(2px);
-    opacity: 0;
-    animation: rise 0.9s ease-out 0.15s forwards;
-  }
-
-  .frame video{
-    display: block;
-    width: 100%;
-    aspect-ratio: 9 / 16;
-    max-height: 70vh;
-    object-fit: cover;
-    border-radius: 16px;
-    background: var(--cherry-deep);
-  }
-
-  .caption{
-    text-align: center;
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    color: var(--pink-soft);
-    margin-top: 16px;
-    text-transform: uppercase;
-  }
-
-  .intro{
-    margin-top: 7vh;
-    font-size: 1.05rem;
-    line-height: 1.75;
-    color: var(--cream);
-    opacity: 0;
-    animation: rise 0.9s ease-out 0.3s forwards;
-  }
-
-  .intro p{ margin: 0 0 1.3em; }
-  .intro p:last-child{ margin-bottom: 0; }
-
-  .intro strong{
-    font-weight: 500;
-    color: var(--white);
-  }
-
-  .cta-zone{
-    margin-top: 6vh;
-    text-align: center;
-    opacity: 0;
-    animation: rise 0.9s ease-out 0.45s forwards;
-  }
-
-  .cta{
-    display: inline-block;
-    background: var(--pink);
-    color: var(--cherry-deep);
-    text-decoration: none;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 600;
-    font-size: 0.92rem;
-    letter-spacing: 0.01em;
-    padding: 18px 34px;
-    border-radius: 999px;
-    border: 1px solid var(--pink);
-    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
-    max-width: 90%;
-  }
-
-  .cta:hover, .cta:focus-visible{
-    background: transparent;
-    color: var(--pink);
-    transform: translateY(-1px);
-  }
-
-  .cta:focus-visible{
-    outline: 2px solid var(--pink);
-    outline-offset: 4px;
-  }
-
-  .timing{
-    margin-top: 18px;
-    font-size: 0.78rem;
-    letter-spacing: 0.05em;
-    color: var(--pink-soft);
-    opacity: 0.85;
-  }
-
-  @keyframes rise{
-    from{ opacity: 0; transform: translateY(14px); }
-    to{ opacity: 1; transform: translateY(0); }
-  }
-
-  @media (max-width: 480px){
-    .wrap{ padding: 6vh 20px 8vh; }
-  }
+:root{--wine:#3E070C;--rose:#8A1019;--cream:#F7F1EA;--paper:#FCFAF6;--ink:#211B1B;--taupe:#6B5A52;--sand:#D9CBB8;--line:#E4D9C8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Figtree',sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0}
+p{margin:0}
+a{color:inherit}
+.top{background:var(--wine);color:var(--cream)}
+.top .in{max-width:680px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Bricolage Grotesque',sans-serif;font-weight:700}
+.brand img{width:32px;height:32px}
+.back{font-size:14px;color:var(--sand);text-decoration:none}
+.back:hover{color:var(--cream)}
+.intro{background:var(--wine);color:var(--cream);padding:28px 0 40px}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.eyebrow{font-weight:700;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
+.intro h1{font-weight:800;font-size:clamp(30px,6vw,42px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 20px}
+.intro video{display:block;width:100%;max-height:70vh;border-radius:16px;background:#000}
+.intro .lead{margin-top:20px}
+.intro .lead + .lead{margin-top:10px;color:var(--sand)}
+form{padding:40px 0 64px}
+fieldset{border:0;margin:0 0 30px;padding:0}
+legend{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;line-height:1.3;padding:0;margin-bottom:4px}
+.num{color:var(--rose);margin-right:6px}
+.hint{font-size:14px;color:var(--taupe);margin-bottom:14px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;line-height:1.4;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--sand)}
+.opt input{margin:2px 0 0;width:18px;height:18px;accent-color:var(--rose);flex-shrink:0}
+.opt:has(input:checked){border-color:var(--rose);background:#FBF3F2}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--rose)}
+.opt:focus-within{outline:2px solid var(--rose);outline-offset:2px}
+textarea{min-height:96px;resize:vertical}
+.other{margin-top:8px}
+.sub-label{display:block;font-size:15px;color:var(--taupe);margin:14px 0 6px}
+.error{color:var(--rose);font-size:14px;font-weight:600;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border:0;border-radius:999px;background:var(--rose);color:var(--cream);font:600 17px 'Figtree',sans-serif;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--wine)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.after{padding:40px 0 64px}
+.after h2{font-weight:800;font-size:clamp(26px,5vw,34px);line-height:1.1;color:var(--wine);margin-bottom:10px}
+.after p{color:var(--taupe)}
+.calendly-inline-widget{min-width:280px;height:1000px;margin-top:20px}
+@media (min-width:720px){.intro{padding:40px 0 56px}.calendly-inline-widget{height:760px}}
 </style>
 </head>
 <body>
 
-  <div class="wrap">
-
-    <div class="placard">
-      <p class="title">Nina</p>
-      <span class="role"><img src="/logo.png" alt="">Her Process</span>
-    </div>
-
-    <div class="frame">
-      <!--
-        REMPLACE le src ci-dessous par l'URL publique de ta vidéo
-        (upload le fichier dans ton bucket Supabase Storage, puis
-        copie l'URL publique générée ici).
-      -->
-      <video
-        controls
-        playsinline
-        preload="metadata"
-        poster=""
-        aria-label="Message vidéo de Nina">
-        <source src="https://wetjzebxuyefzvulujxl.supabase.co/storage/v1/object/public/photos/Landing/copy_6506B00F-29B0-45E8-B452-6B756AF89F8E.mp4" type="video/mp4">
-        Ta vidéo ne peut pas s'afficher. Ton navigateur ne supporte pas la lecture vidéo intégrée.
-      </video>
-    </div>
-    <p class="caption">Un message avant de commencer</p>
-
-    <div class="intro">
-      <p>Bravo, tu as fait le pas 🤍</p>
-      <p>Prendre ce temps pour toi, te renseigner, chercher de l'aide — c'est déjà un acte rare. La plupart des femmes attendent d'aller au bout d'elles-mêmes avant de faire ce geste. Toi tu le fais maintenant, et c'est déjà une première façon de te remettre au centre.</p>
-      <p>La suite, c'est simple : réponds à quelques questions sincèrement, ça ne prend que quelques minutes. Ça me permet de te connaître avant même qu'on se parle — et à la fin, tu pourras réserver directement ton appel avec moi.</p>
-    </div>
-
-    <div class="cta-zone">
-      <!-- REMPLACE le href par le lien de ton Typeform -->
-      <a href="https://form.typeform.com/to/OFxGu4S9" class="cta">Réponds au questionnaire et prends rdv</a>
-      <p class="timing">⏱ Temps estimé : 4 minutes</p>
-    </div>
-
+<header class="top">
+  <div class="in">
+    <a class="brand" href="/"><img src="/photos/logo-transparent.png" alt="">Her Process</a>
+    <a class="back" href="/">Retour au site</a>
   </div>
+</header>
 
+<section class="intro">
+  <div class="wrap">
+    <p class="eyebrow">Ton bilan découverte</p>
+    <h1>Un message avant de commencer</h1>
+    <video controls playsinline preload="metadata" aria-label="Message vidéo de Nina">
+      <source src="https://wetjzebxuyefzvulujxl.supabase.co/storage/v1/object/public/photos/Landing/copy_6506B00F-29B0-45E8-B452-6B756AF89F8E.mp4" type="video/mp4">
+    </video>
+    <p class="lead">Avant notre rendez-vous, réponds à quelques questions sur ton objectif et ton quotidien. Je pourrai ainsi préparer notre échange.</p>
+    <p class="lead">Tu pourras ensuite choisir ton créneau, juste en dessous. Compte environ 3 minutes.</p>
+  </div>
+</section>
+
+<main class="wrap">
+
+<form id="questionnaire" novalidate>
+  <div class="hp" aria-hidden="true"><label>Ne pas remplir <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+  <fieldset>
+    <legend><span class="num">1.</span>Comment t'appelles-tu ?</legend>
+    <input type="text" name="first_name" id="first_name" autocomplete="given-name" placeholder="Ton prénom" aria-label="Ton prénom" required maxlength="80">
+    <p class="error" id="err-first_name" hidden>Indique ton prénom pour continuer.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="num">2.</span>Qu'aimerais-tu travailler en priorité ?</legend>
+    <p class="hint">Plusieurs réponses possibles.</p>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" name="priorities" value="Perdre du poids">Perdre du poids</label>
+      <label class="opt"><input type="checkbox" name="priorities" value="Me muscler ou me raffermir">Me muscler ou me raffermir</label>
+      <label class="opt"><input type="checkbox" name="priorities" value="Reprendre le sport et être plus régulière">Reprendre le sport et être plus régulière</label>
+      <label class="opt"><input type="checkbox" name="priorities" value="Mieux comprendre et organiser mon alimentation">Mieux comprendre et organiser mon alimentation</label>
+      <label class="opt"><input type="checkbox" name="priorities" value="Me sentir mieux dans mon corps et retrouver confiance">Me sentir mieux dans mon corps et retrouver confiance</label>
+      <label class="opt"><input type="checkbox" name="priorities" value="Autre" data-other="priorities_other">Autre</label>
+    </div>
+    <input type="text" class="other" name="priorities_other" id="priorities_other" placeholder="Précise ici" aria-label="Autre priorité" maxlength="300" hidden>
+    <p class="error" id="err-priorities" hidden>Choisis au moins une réponse.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="num">3.</span>Qu'as-tu déjà essayé pour atteindre cet objectif ?</legend>
+    <p class="hint">Plusieurs réponses possibles.</p>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" name="tried" value="Faire du sport seule, à la maison ou en salle">Faire du sport seule, à la maison ou en salle</label>
+      <label class="opt"><input type="checkbox" name="tried" value="Modifier mon alimentation">Modifier mon alimentation</label>
+      <label class="opt"><input type="checkbox" name="tried" value="Suivre un programme ou une application">Suivre un programme ou une application</label>
+      <label class="opt"><input type="checkbox" name="tried" value="Être accompagnée par un coach">Être accompagnée par un coach</label>
+      <label class="opt"><input type="checkbox" name="tried" value="Je commence tout juste ma démarche">Je commence tout juste ma démarche</label>
+      <label class="opt"><input type="checkbox" name="tried" value="Autre" data-other="tried_other">Autre</label>
+    </div>
+    <input type="text" class="other" name="tried_other" id="tried_other" placeholder="Précise ici" aria-label="Autre chose essayée" maxlength="300" hidden>
+    <label class="sub-label" for="tried_details">Si tu le souhaites, tu peux préciser ce qui t'a aidée ou ce qui t'a manqué.</label>
+    <textarea name="tried_details" id="tried_details" maxlength="2000"></textarea>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="num">4.</span>Aujourd'hui, de quoi aurais-tu le plus besoin ?</legend>
+    <p class="hint">Plusieurs réponses possibles.</p>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" name="needs" value="Savoir quoi faire pendant mes séances">Savoir quoi faire pendant mes séances</label>
+      <label class="opt"><input type="checkbox" name="needs" value="Être guidée dans mon alimentation">Être guidée dans mon alimentation</label>
+      <label class="opt"><input type="checkbox" name="needs" value="Trouver une organisation adaptée à mon quotidien">Trouver une organisation adaptée à mon quotidien</label>
+      <label class="opt"><input type="checkbox" name="needs" value="Avoir un suivi et des encouragements pour continuer">Avoir un suivi et des encouragements pour continuer</label>
+      <label class="opt"><input type="checkbox" name="needs" value="Je ne sais pas encore, j'aimerais en parler avec toi">Je ne sais pas encore, j'aimerais en parler avec toi</label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="num">5.</span>Quand envisages-tu de commencer ?</legend>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="start_when" value="Dès que possible">Dès que possible</label>
+      <label class="opt"><input type="radio" name="start_when" value="Dans le mois qui vient">Dans le mois qui vient</label>
+      <label class="opt"><input type="radio" name="start_when" value="Plus tard">Plus tard</label>
+      <label class="opt"><input type="radio" name="start_when" value="Je souhaite d'abord comprendre l'accompagnement">Je souhaite d'abord comprendre l'accompagnement</label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="num">6.</span>Y a-t-il quelque chose que tu aimerais me dire avant notre échange ?</legend>
+    <p class="hint">Facultatif. Quelques mots suffisent.</p>
+    <textarea name="message" id="message" aria-label="Ton message" maxlength="2000"></textarea>
+  </fieldset>
+
+  <button class="btn" type="submit" id="submit">Choisir mon rendez-vous</button>
+</form>
+
+<section class="after" id="after" hidden>
+  <h2 id="thanks" tabindex="-1">Merci !</h2>
+  <p>J'ai bien reçu tes réponses. Choisis maintenant le créneau qui te convient.</p>
+  <div id="calendly"></div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var CALENDLY = 'https://calendly.com/mallardnina16/30min';
+  var form = document.getElementById('questionnaire');
+
+  form.querySelectorAll('input[data-other]').forEach(function(cb){
+    cb.addEventListener('change', function(){
+      var field = document.getElementById(cb.dataset.other);
+      field.hidden = !cb.checked;
+      if (cb.checked) field.focus();
+    });
+  });
+  document.getElementById('first_name').addEventListener('input', function(){ document.getElementById('err-first_name').hidden = true; });
+  form.querySelectorAll('input[name=priorities]').forEach(function(cb){ cb.addEventListener('change', function(){ document.getElementById('err-priorities').hidden = true; }); });
+
+  function checked(name){ return Array.prototype.map.call(form.querySelectorAll('input[name="'+name+'"]:checked'), function(i){ return i.value; }); }
+
+  function showCalendly(firstName){
+    form.hidden = true;
+    var after = document.getElementById('after');
+    after.hidden = false;
+    document.getElementById('thanks').textContent = 'Merci ' + firstName + ' !';
+    var url = CALENDLY + '?hide_gdpr_banner=1&background_color=fcfaf6&text_color=211b1b&primary_color=8a1019&name=' + encodeURIComponent(firstName);
+    var box = document.getElementById('calendly');
+    box.className = 'calendly-inline-widget';
+    box.setAttribute('data-url', url);
+    var sc = document.createElement('script');
+    sc.src = 'https://assets.calendly.com/assets/external/widget.js';
+    sc.async = true;
+    document.body.appendChild(sc);
+    after.scrollIntoView({behavior:'smooth', block:'start'});
+    document.getElementById('thanks').focus({preventScroll:true});
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var firstName = form.first_name.value.trim();
+    var priorities = checked('priorities');
+    var ok = true;
+    if (!firstName){ document.getElementById('err-first_name').hidden = false; ok = false; }
+    if (!priorities.length){ document.getElementById('err-priorities').hidden = false; ok = false; }
+    if (!ok){
+      var firstErr = form.querySelector('.error:not([hidden])');
+      firstErr.parentElement.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    var start = form.querySelector('input[name=start_when]:checked');
+    var payload = {
+      first_name: firstName,
+      priorities: priorities,
+      priorities_other: priorities.indexOf('Autre') > -1 ? form.priorities_other.value.trim() : '',
+      tried: checked('tried'),
+      tried_other: checked('tried').indexOf('Autre') > -1 ? form.tried_other.value.trim() : '',
+      tried_details: form.tried_details.value.trim(),
+      needs: checked('needs'),
+      start_when: start ? start.value : '',
+      message: form.message.value.trim(),
+      website: form.website.value
+    };
+    var btn = document.getElementById('submit');
+    btn.disabled = true;
+    btn.textContent = 'Envoi…';
+    fetch('/api/questionnaire', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(payload)})
+      .catch(function(){})
+      .then(function(){ showCalendly(firstName); });
+  });
+})();
+</script>
 </body>
 </html>
