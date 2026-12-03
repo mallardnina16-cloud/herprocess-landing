@@ -63,9 +63,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --wine:#3E070C; --wine-deep:#2A0407; --cream:#F7F1EA; --paper:#FCFAF6; --ink:#211B1B; --taupe:#6B5A52;
-  --sand:#E4D9C8; --pink:#E9DCCB; --pink-soft:#D9CBB8; --rose:#8A1019;
-  --wrap:1080px; --pad:20px;
+  --wine:#3E070C; --rose:#8A1019; --cream:#F7F1EA; --paper:#FCFAF6; --ink:#211B1B;
+  --taupe:#6B5A52; --sand:#D9CBB8; --sand-light:#E9DCCB; --line:#E8DED2;
+  --wrap:1080px; --pad:22px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -74,156 +74,153 @@ img,video{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;margin:0}
 p{margin:0}
+ul{margin:0;padding:0;list-style:none}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
-.eyebrow{font-family:'Figtree',sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
-.on-dark .eyebrow,.eyebrow.on-dark{color:var(--pink-soft)}
-.h2{font-weight:800;font-size:clamp(32px,6vw,50px);line-height:1.05;letter-spacing:-.02em;color:var(--wine);text-wrap:balance}
-.lead{font-size:clamp(17px,2.2vw,19px);max-width:640px}
 section{padding:72px 0}
-.stack{display:flex;flex-direction:column;gap:18px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .2s ease,background .2s ease}
+.h2{font-weight:800;font-size:clamp(30px,6vw,46px);line-height:1.06;letter-spacing:-.02em;color:var(--wine);text-wrap:balance}
+.sub{color:var(--taupe);margin-top:12px;max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:13px 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .2s ease,background .2s ease}
 .btn:hover{transform:translateY(-1px)}
 .btn-light{background:var(--cream);color:var(--wine)}
 .btn-light:hover{background:#fff}
-.btn-wine{background:var(--rose);color:var(--cream)}
-.btn-wine:hover{background:var(--wine)}
-.btn-outline{border:1.5px solid var(--cream);color:var(--cream)}
-.btn-outline:hover{background:rgba(247,241,234,.1)}
+.btn-red{background:var(--rose);color:var(--cream)}
+.btn-red:hover{background:var(--wine)}
+.note{font-size:14px;color:var(--taupe);margin-top:10px}
 
 /* Header */
 .top{position:sticky;top:0;z-index:10;background:rgba(62,7,12,.96);backdrop-filter:blur(8px);color:var(--cream)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:16px}
-.brand img{width:36px;height:36px;border-radius:9px}
-.top .btn{min-height:42px;padding:9px 18px;font-size:14.5px}
+.brand img{width:34px;height:34px}
+.top .btn{min-height:40px;padding:8px 18px;font-size:14.5px}
 
 /* Hero */
-.hero{background:var(--wine);color:var(--cream);padding:24px 0 56px}
-.hero-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
-.hero-text{display:flex;flex-direction:column;gap:22px}
+.hero{background:var(--wine);color:var(--cream);padding:20px 0 52px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:26px;align-items:center}
 .hero-photo{margin:0}
-.hero-photo img{width:100%;height:300px;object-fit:cover;object-position:25% 20%;border-radius:18px}
-.hero h1{font-family:'Figtree',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--pink-soft);line-height:1.6}
-.hero .display{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(36px,6vw,62px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
-.hero .display span{color:var(--pink)}
-.hero .question{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(19px,2.6vw,24px);line-height:1.4;max-width:640px}
-.hero .lead{color:var(--cream)}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.hero-note{font-size:14px;color:var(--pink-soft);max-width:340px;line-height:1.45}
-.cta-note{font-size:14px;color:var(--taupe);margin-top:10px}
-
-/* CTA band */
-.band{background:var(--rose);color:var(--cream);padding:26px 0}
-.band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-.band p{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px}
+.hero-photo img{width:100%;height:250px;object-fit:cover;object-position:25% 18%;border-radius:18px}
+.hero-text{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.hero h1{font-family:'Figtree',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand)}
+.display{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(34px,6vw,60px);line-height:1.03;letter-spacing:-.025em;text-wrap:balance}
+.display span{color:var(--sand-light)}
+.hero .lead{font-size:18px;max-width:520px;color:var(--cream)}
 
 /* Pour qui */
-.cards{display:grid;grid-template-columns:1fr;gap:12px;margin-top:8px}
-.card{background:var(--cream);border-radius:14px;padding:18px 20px}
-.gains{display:grid;grid-template-columns:1fr;gap:28px;margin-top:8px}
-.gains h3{font-size:21px;color:var(--rose);margin-bottom:6px}
-.gains li{padding:12px 0;border-bottom:1px solid var(--sand)}
-.gains li:last-child{border-bottom:0}
-ul.clean{list-style:none;margin:0;padding:0}
-.wink{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(20px,3vw,26px);line-height:1.35;color:var(--wine)}
+.situations{margin-top:28px;display:grid;grid-template-columns:1fr;gap:0}
+.situations li{display:flex;gap:14px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);font-size:18px}
+.situations li:first-child{border-top:1px solid var(--line)}
+.situations li::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--rose);transform:translateY(-2px)}
+.wink{margin-top:28px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(21px,3vw,26px);line-height:1.3;color:var(--wine)}
 .wink span{color:var(--rose)}
-.divider{border:0;border-top:1px solid var(--sand);margin:56px 0}
 
-/* Histoire */
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.duo figure{margin:0;display:flex;flex-direction:column;gap:8px}
-.duo figcaption{font-family:'Figtree',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
-.duo video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:var(--ink)}
-.story{display:flex;flex-direction:column;gap:14px}
-.story .mission{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:19px;line-height:1.45;color:var(--wine)}
-.story-grid{display:grid;grid-template-columns:1fr;gap:32px;align-items:start}
+/* Étapes en cartes qui se retournent */
+.how{background:var(--cream)}
+.flip-hint{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--taupe);margin-top:14px}
+.cards{list-style:none;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);margin:24px calc(var(--pad)*-1) 0;padding:4px var(--pad) 14px}
+.cards > li{flex:0 0 80%;scroll-snap-align:start;display:flex}
+.cards .flip{flex:1}
+.cards .flip-inner{height:100%}
+.face{min-height:230px}
+.flip{display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;perspective:1200px;-webkit-tap-highlight-color:transparent}
+.flip:focus-visible{outline:3px solid var(--rose);outline-offset:4px;border-radius:20px}
+.flip-inner{display:grid;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip.is-flipped .flip-inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;min-height:190px;border-radius:20px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:8px;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.front{background:var(--paper);border:1px solid var(--line)}
+.back{background:var(--wine);color:var(--cream);transform:rotateY(180deg)}
+.step-n{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;color:var(--rose)}
+.face .ttl{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px;line-height:1.2}
+.front .txt{color:var(--taupe)}
+.key-tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);background:#F6E7E6;border-radius:999px;padding:4px 10px}
+.back .ttl{font-size:18px;color:var(--sand-light)}
+.back .txt{font-size:15.5px;line-height:1.55}
+.turn{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:10px;font-size:14px;font-weight:600}
+.front .turn{color:var(--rose)}
+.back .turn{color:var(--sand)}
+.turn-ico{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--rose);color:var(--cream)}
+.back .turn-ico{background:rgba(247,241,234,.14)}
+.turn-ico svg{width:18px;height:18px}
+.practical{margin-top:36px;display:grid;grid-template-columns:1fr;gap:0}
+.practical li{padding:16px 0;border-top:1px solid var(--sand)}
+.practical li:last-child{border-bottom:1px solid var(--sand)}
+.practical strong{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;color:var(--wine);margin-bottom:2px}
+.how-cta{margin-top:32px}
 
-/* Accompagnement */
-.steps{list-style:none;margin:8px 0 0;padding:0;border-bottom:2px solid var(--rose)}
-.step{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:20px 0;border-top:2px solid var(--rose)}
-.step .num{font-family:'Figtree',sans-serif;font-weight:700;font-size:15px;color:var(--rose);padding-top:3px}
-.step h3{font-size:19px;margin-bottom:4px}
-.step.key{background:var(--cream);padding:22px 16px 22px 0}
-.step.key .num{padding-left:12px}
-.step .tag{font-family:'Figtree',sans-serif;font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin-bottom:6px}
-.step .why{margin-top:8px;font-weight:600;color:var(--wine)}
-.formats{display:grid;grid-template-columns:1fr;gap:12px;margin-top:8px}
-.format{background:var(--cream);border-radius:14px;padding:20px}
-.format h3{font-size:18px;margin-bottom:4px}
-
-/* Comment on commence */
-.start{background:var(--cream)}
-.phases{display:grid;grid-template-columns:1fr;gap:12px;margin-top:8px}
-.phase{border-radius:16px;padding:22px;background:var(--paper);display:flex;flex-direction:column;gap:8px}
-.phase.first{background:var(--wine);color:var(--cream)}
-.phase .big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:32px;line-height:1;color:var(--rose)}
-.phase.first .big{color:var(--cream)}
-.phase .small{font-family:'Figtree',sans-serif;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
-.phase.first .small{color:var(--pink-soft)}
-.phase h3{font-size:19px;margin-top:6px}
-.phase .deduct{font-weight:600;color:var(--pink-soft)}
-.included{display:grid;grid-template-columns:1fr;gap:0 28px;margin-top:4px}
-.included li{padding:11px 0;border-bottom:1px solid var(--sand)}
-.price-note{max-width:680px}
-
-/* Témoignages */
-.stories{display:grid;grid-template-columns:1fr;gap:40px;margin-top:8px}
-.story-card{display:flex;flex-direction:column;gap:12px}
-.story-card img{width:100%;height:auto;border-radius:14px;background:var(--cream)}
-.who{font-family:'Figtree',sans-serif;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
+/* Naïma */
 .naima{background:var(--wine);color:var(--cream)}
 .naima .h2{color:var(--cream)}
-.naima-grid{display:grid;grid-template-columns:1fr;gap:24px;margin-top:8px;align-items:start}
-.naima figure{margin:0;display:flex;flex-direction:column;gap:8px}
-.naima figcaption{font-family:'Figtree',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--pink-soft)}
-.naima video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#000}
-.naima img{width:100%;height:auto;border-radius:14px;background:#000}
-.naima .context{display:flex;flex-direction:column;gap:14px}
+.naima .sub{color:var(--sand)}
+.scroller{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);margin:28px calc(var(--pad)*-1) 0;padding:0 var(--pad) 14px;scrollbar-width:thin}
+.scroller > *{flex:0 0 78%;scroll-snap-align:start;margin:0}
+.naima figure{display:flex;flex-direction:column;gap:8px}
+.naima figcaption{font-size:13px;font-weight:600;color:var(--sand)}
+.naima video,.naima figure img{width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:16px;background:#000}
+.naima .sms img{aspect-ratio:auto;height:auto}
+.swipe{display:flex;align-items:center;gap:6px;font-size:13px;margin-top:6px}
+.naima .swipe{color:var(--sand)}
 
 /* Résultats */
-.results{display:grid;grid-template-columns:1fr;gap:36px;margin-top:8px}
-.results figure{margin:0;display:flex;flex-direction:column;gap:10px}
-.results img{width:100%;height:auto;border-radius:14px}
+.results .swipe{color:var(--taupe)}
+.result img{width:100%;height:auto;border-radius:16px;background:var(--cream)}
+.result .who{margin-top:12px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:18px;color:var(--wine)}
+.result p{font-size:15px;color:var(--taupe);margin-top:2px}
+
+/* Histoire */
+.story-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:start}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duo figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.duo figcaption{font-size:13px;font-weight:600;color:var(--rose)}
+.duo video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:var(--ink)}
+.story{display:flex;flex-direction:column;gap:14px}
+.story .mission{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;line-height:1.35;color:var(--wine)}
+.more summary{cursor:pointer;list-style:none;font-weight:600;color:var(--rose);display:inline-flex;align-items:center;gap:6px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";font-size:20px;line-height:1}
+.more[open] summary::after{content:"–"}
+.more[open] summary{margin-bottom:12px}
+.more p+p{margin-top:12px}
 
 /* FAQ */
-.faq details{border-top:1px solid var(--sand);padding:18px 0}
-.faq details:last-child{border-bottom:1px solid var(--sand)}
+.faq details{border-top:1px solid var(--line);padding:18px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;list-style:none;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:16px;align-items:center}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font-family:'Figtree',sans-serif;font-weight:500;font-size:24px;color:var(--rose);flex-shrink:0}
 .faq details[open] summary::after{content:"–"}
-.faq details p{margin-top:10px;max-width:720px}
+.faq details p{margin-top:10px;max-width:720px;color:var(--taupe)}
+.faq .list{margin-top:24px}
 
 /* Final */
-.final{background:var(--wine);color:var(--cream);text-align:center;padding:88px 0}
-.final .wrap{display:flex;flex-direction:column;align-items:center;gap:20px}
+.final{background:var(--wine);color:var(--cream);text-align:center;padding:84px 0}
+.final .wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
 .final .h2{color:var(--cream)}
-.final p{max-width:520px}
-footer{background:var(--wine);border-top:1px solid rgba(233,220,203,.18);color:var(--pink-soft);font-size:14px;padding:28px 0;text-align:center}
+.final p{max-width:500px;color:var(--sand)}
+footer{background:var(--wine);border-top:1px solid rgba(233,220,203,.18);color:var(--sand);font-size:14px;padding:26px 0;text-align:center}
 footer p+p{margin-top:4px;opacity:.85}
 
 @media (min-width:720px){
   :root{--pad:40px}
   section{padding:96px 0}
-  .cards{grid-template-columns:1fr 1fr}
-  .gains{grid-template-columns:1fr 1fr;gap:40px}
-  .formats{grid-template-columns:1fr 1fr}
-  .phases{grid-template-columns:repeat(3,1fr)}
-  .included{grid-template-columns:1fr 1fr}
-  .stories{grid-template-columns:1fr 1fr;gap:32px}
-  .results{grid-template-columns:1fr 1fr;gap:32px}
-  .naima-grid{grid-template-columns:1fr 1fr}
-  .step{grid-template-columns:64px 1fr}
+  .situations{grid-template-columns:1fr 1fr;column-gap:40px}
+  .situations li:nth-child(2){border-top:1px solid var(--line)}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;overflow:visible;margin:28px 0 0;padding:0}
+  .practical{grid-template-columns:1fr 1fr;column-gap:40px}
+  .practical li:nth-last-child(2){border-bottom:1px solid var(--sand)}
+  .scroller{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:28px 0 0;padding:0}
+  .results .scroller{grid-template-columns:repeat(4,1fr)}
+  .swipe,.swipe-inline{display:none}
 }
 @media (min-width:980px){
-  .story-grid{grid-template-columns:5fr 6fr;gap:56px}
-  .naima-grid{grid-template-columns:1fr 1fr 1fr}
-  .hero{padding:72px 0 96px}
+  .hero{padding:64px 0 88px}
   .hero-grid{grid-template-columns:6fr 5fr;gap:56px}
   .hero-photo{order:2}
-  .hero-photo img{height:auto;aspect-ratio:912/900;max-height:560px}
+  .hero-photo img{height:auto;aspect-ratio:912/900;max-height:540px}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .story-grid{grid-template-columns:5fr 6fr;gap:56px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
@@ -243,253 +240,228 @@ footer p+p{margin-top:4px;opacity:.85}
       <img src="/photos/nina-coaching.jpg" alt="Nina pendant une séance de coaching au studio" width="912" height="900">
     </figure>
     <div class="hero-text">
-      <h1>Coaching sportif &amp; nutrition pour femmes · Lille et à distance</h1>
+      <h1>Coach sportive &amp; nutrition pour femmes · Lille et visio</h1>
       <p class="display">Te plaire aujourd'hui.<br><span>Prendre soin de toi pour demain.</span></p>
-      <p class="lead">Tu veux prendre soin de toi, mais tu ne sais pas comment faire tenir le sport et l'alimentation dans ton quotidien ? Je t'accompagne, en présentiel à Lille ou en visio.</p>
-      <div class="hero-cta">
-        <a class="btn btn-light" href="/decouverte.html">Réserve ton appel découverte</a>
-        <p class="hero-note">Quelques questions, puis tu choisis le créneau de notre appel.</p>
-      </div>
+      <p class="lead">Je t'aide à faire une place au sport et à mieux manger, même quand tes semaines sont pleines.</p>
+      <a class="btn btn-light" href="/decouverte.html">Réserve ton appel découverte</a>
     </div>
   </div>
 </section>
 
 <section id="pour-qui">
   <div class="wrap">
-    <div class="stack">
-      <p class="eyebrow">Pour qui</p>
-      <h2 class="h2">C'est pour toi si…</h2>
-      <ul class="clean cards">
-        <li class="card">Tu as déjà tenté des changements sans vrais résultats, ou tu as repris les kilos perdus.</li>
-        <li class="card">Tu as commencé le sport, mais tu te sens perdue.</li>
-        <li class="card">Tu n'as jamais vraiment fait de sport et tu ne sais pas par où commencer.</li>
-        <li class="card">Ton agenda est plein et tu passes toujours après tout le monde.</li>
-        <li class="card">Tu es prête à changer certaines habitudes.</li>
-        <li class="card">Tu as envie de retrouver du temps pour toi.</li>
-      </ul>
-    </div>
-    <hr class="divider">
-    <div class="stack">
-      <p class="eyebrow">Ce que tu y gagnes</p>
-      <h2 class="h2">Ce qu'on va travailler ensemble.</h2>
-      <div class="gains">
-        <div>
-          <h3>Aujourd'hui</h3>
-          <ul class="clean">
-            <li>Te plaire quand tu te regardes dans le miroir.</li>
-            <li>Plus d'énergie, un meilleur sommeil, une relation plus sereine avec l'alimentation.</li>
-            <li>Savoir enfin quoi faire, et le faire avec plaisir.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Pour les années qui viennent</h3>
-          <ul class="clean">
-            <li>Un corps plus fort, qui t'accompagne longtemps.</li>
-            <li>Des habitudes qui tiennent, même quand la vie s'accélère.</li>
-            <li>La confiance de pouvoir continuer seule.</li>
-          </ul>
-        </div>
-      </div>
-      <p class="wink">Bref : être en bonne santé, et rester fraîche <span>le plus longtemps possible.</span></p>
-    </div>
+    <h2 class="h2">C'est pour toi si…</h2>
+    <ul class="situations">
+      <li>Ton agenda est plein et tu passes toujours après tout le monde.</li>
+      <li>Tu as déjà tenté plusieurs choses, des régimes ou la salle de sport, sans que ça tienne.</li>
+      <li>Tu te sens perdue et tu ne sais pas par où commencer.</li>
+      <li>Tu as perdu confiance en toi.</li>
+    </ul>
+    <p class="wink">Mon objectif : que tu sois en bonne santé, et que tu restes fraîche <span>le plus longtemps possible.</span></p>
   </div>
 </section>
 
-<div class="band">
+<section id="accompagnement" class="how">
   <div class="wrap">
-    <p>Tu te reconnais ? Parlons-en.</p>
-    <a class="btn btn-outline" href="/decouverte.html">Réserve ton appel découverte</a>
-  </div>
-</div>
-
-<section id="histoire">
-  <div class="wrap story-grid">
-    <div class="duo">
-      <figure>
-        <figcaption>Avant</figcaption>
-        <video src="/videos/nina-avant.mp4" poster="/videos/nina-avant-poster.jpg" autoplay muted loop playsinline aria-label="Nina avant sa transformation"></video>
-      </figure>
-      <figure>
-        <figcaption>Aujourd'hui · −30 kg</figcaption>
-        <video src="/videos/nina-apres.mp4" poster="/videos/nina-apres-poster.jpg" autoplay muted loop playsinline aria-label="Nina aujourd'hui"></video>
-      </figure>
-    </div>
-    <div class="story">
-      <p class="eyebrow">Pourquoi j'ai créé Her Process</p>
-      <h2 class="h2">J'ai été à ta place.</h2>
-      <p>J'ai moi-même connu les pertes et les reprises de poids, jusqu'à dépasser les 100 kilos. Moi qui adorais la mode, je ne m'habillais plus que pour me cacher. J'évitais les miroirs parce que je ne me reconnaissais plus.</p>
-      <p>J'ai repris le sport et changé mon alimentation, avec des progrès, mais aussi des restrictions et des périodes où je perdais ma régularité. Petit à petit, j'ai appris à comprendre les besoins de mon corps. C'est ce qui m'a permis d'installer de nouvelles habitudes et de retrouver le plaisir de manger et de m'entraîner.</p>
-      <p>Être accompagnée par un coach m'a aidée à devenir régulière et à progresser. Mais en dehors des séances, je n'avais ni soutien ni accompagnement alimentaire. J'aurais aimé être guidée aussi dans mon quotidien.</p>
-      <p>Ce sont ensuite les femmes autour de moi qui m'ont fait prendre conscience du chemin parcouru. Elles me disaient que mon histoire les motivait, puis elles m'ont demandé de les coacher. Encore ingénieure d'affaires à ce moment-là, je me suis prise de passion pour cet accompagnement et j'ai décidé de me former pour en faire mon métier.</p>
-      <p class="mission">Avec Her Process, je veux apporter ce soutien qui m'a manqué et aider d'autres femmes à se sentir mieux dans leur corps, à trouver le rythme qui leur convient, à comprendre ce qu'elles font et à retrouver confiance en elles.</p>
-    </div>
-  </div>
-</section>
-
-<section id="accompagnement" style="padding-top:0">
-  <div class="wrap stack">
-    <p class="eyebrow">L'accompagnement</p>
-    <h2 class="h2">Je commence par connaître tes habitudes.</h2>
-    <p class="lead">Avant de changer quoi que ce soit, j'observe où tu en es vraiment.</p>
-    <ol class="steps">
-      <li class="step">
-        <span class="num">01</span>
-        <div>
-          <h3>On s'appelle</h3>
-          <p>Tu réponds à quelques questions, puis on s'appelle (moins de 30 minutes) : tu me parles de ton objectif, je t'explique comment je travaille et je te présente mes tarifs.</p>
-        </div>
+    <h2 class="h2">Comment ça se passe avec moi.</h2>
+    <p class="flip-hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span>Touche une carte pour la retourner<span class="swipe-inline">, fais glisser pour voir les suivantes</span>.</span></p>
+    <ol class="cards">
+      <li>
+        <button class="flip" type="button" aria-pressed="false">
+          <span class="flip-inner">
+            <span class="face front">
+              <span class="step-n">1</span>
+              <span class="ttl">Notre appel</span>
+              <span class="txt">Moins de 30 minutes pour faire connaissance.</span>
+              <span class="turn">Voir le détail<span class="turn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+            </span>
+            <span class="face back">
+              <span class="ttl">1 · Notre appel</span>
+              <span class="txt">Tu réponds à quelques questions sur le site, puis on s'appelle. Tu me parles de ton objectif, je t'explique comment je travaille et je te présente mes tarifs. On choisit ensemble le format qui te convient.</span>
+              <span class="turn">Retour<span class="turn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
+            </span>
+          </span>
+        </button>
       </li>
-      <li class="step">
-        <span class="num">02</span>
-        <div>
-          <h3>Le bilan découverte</h3>
-          <p>Une heure ensemble pour faire le point sur tes objectifs, ton quotidien et ce que tu as déjà essayé. On fait aussi ton bilan de mobilité et d'aptitude physique, pour adapter les séances à tes capacités.</p>
-        </div>
+      <li>
+        <button class="flip" type="button" aria-pressed="false">
+          <span class="flip-inner">
+            <span class="face front">
+              <span class="step-n">2</span>
+              <span class="ttl">Le bilan découverte</span>
+              <span class="txt">Une heure ensemble pour faire le point.</span>
+              <span class="turn">Voir le détail<span class="turn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+            </span>
+            <span class="face back">
+              <span class="ttl">2 · Le bilan découverte</span>
+              <span class="txt">On parle de tes objectifs, de ton quotidien et de ce que tu as déjà essayé. On fait aussi ton bilan de mobilité et d'aptitude physique, pour adapter les séances à tes capacités.</span>
+              <span class="turn">Retour<span class="turn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
+            </span>
+          </span>
+        </button>
       </li>
-      <li class="step key">
-        <span class="num">03</span>
-        <div>
-          <p class="tag">Ce qui fait la différence</p>
-          <h3>10 jours d'observation</h3>
-          <p>Tu notes tes repas dans l'application, sans changer tes habitudes. Ces 10 jours ont lieu avant le début de tes 3 mois d'accompagnement.</p>
-          <p class="why">Ces 10 jours m'aident à comprendre tes habitudes et à préparer tes premiers objectifs alimentaires. Nous les affinons ensuite au fil du suivi.</p>
-        </div>
+      <li>
+        <button class="flip" type="button" aria-pressed="false">
+          <span class="flip-inner">
+            <span class="face front">
+              <span class="step-n">3</span>
+              <span class="ttl">10 jours d'observation</span>
+              <span class="key-tag">Ce qui fait la différence</span>
+              <span class="turn">Voir le détail<span class="turn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+            </span>
+            <span class="face back">
+              <span class="ttl">3 · 10 jours d'observation</span>
+              <span class="txt">Pendant 10 jours, tu notes tout ce que tu manges dans l'application, sans changer tes habitudes. Ça m'aide à comprendre ton quotidien et à préparer tes premiers objectifs alimentaires. Ces 10 jours ont lieu avant le début de tes 3 mois.</span>
+              <span class="turn">Retour<span class="turn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
+            </span>
+          </span>
+        </button>
       </li>
-      <li class="step">
-        <span class="num">04</span>
-        <div>
-          <h3>Tes premiers changements</h3>
-          <p>À partir de ce bilan, on fixe les premiers changements : un programme d'entraînement et des repères alimentaires faits pour toi, avec mon guide alimentaire (conseils, astuces, recettes) pour les appliquer au quotidien.</p>
-        </div>
+      <li>
+        <button class="flip" type="button" aria-pressed="false">
+          <span class="flip-inner">
+            <span class="face front">
+              <span class="step-n">4</span>
+              <span class="ttl">Ton programme</span>
+              <span class="txt">Entraînement et alimentation, faits pour toi.</span>
+              <span class="turn">Voir le détail<span class="turn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+            </span>
+            <span class="face back">
+              <span class="ttl">4 · Ton programme</span>
+              <span class="txt">Un programme d'entraînement adapté à ton niveau et des repères alimentaires personnalisés, avec mon guide (conseils, astuces, recettes). En studio privé à Lille, en salle, ou en visio depuis chez toi, même sans machine.</span>
+              <span class="turn">Retour<span class="turn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
+            </span>
+          </span>
+        </button>
       </li>
-      <li class="step">
-        <span class="num">05</span>
-        <div>
-          <h3>Je te guide au quotidien</h3>
-          <p>Dans l'application Her Process, que j'ai développée moi-même, tu notes tes repas, tes séances et ton ressenti. Je regarde, je te fais des retours sur tes repas et tu peux m'écrire entre les séances. Un resto, un déplacement, un jour sans motivation : on trouve la solution ensemble.</p>
-        </div>
+      <li>
+        <button class="flip" type="button" aria-pressed="false">
+          <span class="flip-inner">
+            <span class="face front">
+              <span class="step-n">5</span>
+              <span class="ttl">Au quotidien</span>
+              <span class="txt">Je te guide aussi entre les séances.</span>
+              <span class="turn">Voir le détail<span class="turn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+            </span>
+            <span class="face back">
+              <span class="ttl">5 · Au quotidien</span>
+              <span class="txt">Dans l'application Her Process, que j'ai développée moi-même, tu notes tes repas, tes séances et ton ressenti. Je te fais des retours et tu peux m'écrire. Un resto, un déplacement, un jour sans motivation : on trouve la solution ensemble.</span>
+              <span class="turn">Retour<span class="turn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
+            </span>
+          </span>
+        </button>
       </li>
-      <li class="step">
-        <span class="num">06</span>
-        <div>
-          <h3>Le bilan du lundi</h3>
-          <p>Chaque lundi, on fait le point sur ta semaine : ce qui a été facile, ce qui a coincé, ton énergie, tes progrès. Puis on ajuste, si nécessaire, tes séances et ton alimentation pour la semaine qui vient.</p>
-        </div>
+      <li>
+        <button class="flip" type="button" aria-pressed="false">
+          <span class="flip-inner">
+            <span class="face front">
+              <span class="step-n">6</span>
+              <span class="ttl">Le bilan du lundi</span>
+              <span class="txt">Chaque semaine, on fait le point.</span>
+              <span class="turn">Voir le détail<span class="turn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+            </span>
+            <span class="face back">
+              <span class="ttl">6 · Le bilan du lundi</span>
+              <span class="txt">Ce qui a été facile, ce qui a coincé, ton énergie, tes progrès. Puis on ajuste, si nécessaire, tes séances et ton alimentation pour la semaine qui vient.</span>
+              <span class="turn">Retour<span class="turn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
+            </span>
+          </span>
+        </button>
       </li>
     </ol>
-  </div>
-</section>
-
-<section id="en-pratique" class="start">
-  <div class="wrap stack">
-    <p class="eyebrow">En pratique</p>
-    <h2 class="h2">Comment ça se passe concrètement.</h2>
-    <div class="phases">
-      <div class="phase first">
-        <p class="big">3 mois</p>
-        <p class="small">puis au mois</p>
-        <h3>L'engagement</h3>
-        <p>3 mois pour installer de nouvelles habitudes et les voir tenir. Ensuite, tu peux continuer mois par mois.</p>
-      </div>
-      <div class="phase">
-        <p class="big">Ensemble</p>
-        <p class="small">lors de notre appel</p>
-        <h3>Ton format</h3>
-        <p>Lors de notre appel, nous choisissons ensemble le nombre de séances et le format qui te conviennent : au studio, en salle ou en visio.</p>
-      </div>
-      <div class="phase">
-        <p class="big">Sur mesure</p>
-        <p class="small">selon ta formule</p>
-        <h3>Le tarif</h3>
-        <p>Il dépend du nombre de séances et du format. Je te le présente lors de notre appel, une fois que je connais ta situation.</p>
-      </div>
-    </div>
-    <div class="formats">
-      <div class="format">
-        <h3>En présentiel, à Lille</h3>
-        <p>Dans mon studio privé, un espace intimiste réservé aux femmes, ou en salle de sport pour apprendre à utiliser les machines et y prendre confiance.</p>
-      </div>
-      <div class="format">
-        <h3>En visio, où que tu sois</h3>
-        <p>Chez toi ou dans ta salle de sport. J'adapte ton programme au matériel que tu as, même sans machine. Le suivi est le même.</p>
-      </div>
-    </div>
-    <h3 style="font-size:21px;color:var(--rose);margin-top:20px">Ce qui est inclus</h3>
-    <ul class="clean included">
-      <li>Tes séances, au studio, en salle ou en visio</li>
-      <li>Un programme d'entraînement personnalisé</li>
-      <li>Des repères alimentaires personnalisés</li>
-      <li>Le guide alimentaire : conseils, astuces et recettes</li>
-      <li>L'application Her Process et le suivi au quotidien</li>
-      <li>Le bilan du lundi, chaque semaine</li>
+    <ul class="practical">
+      <li><strong>L'engagement</strong>3 mois pour installer de nouvelles habitudes, puis tu peux continuer mois par mois.</li>
+      <li><strong>Le tarif</strong>Il dépend du format et du nombre de séances. Je te le présente lors de notre appel.</li>
     </ul>
-    <div><a class="btn btn-wine" href="/decouverte.html">Réserve ton appel découverte</a><p class="cta-note">Quelques questions, puis tu choisis le créneau de notre appel.</p></div>
-  </div>
-</section>
-
-<section id="temoignages">
-  <div class="wrap stack">
-    <p class="eyebrow">Elles l'ont fait</p>
-    <h2 class="h2">Des vies chargées, comme la tienne.</h2>
-    <div class="stories">
-      <article class="story-card">
-        <img src="/photos/wanissa.jpg" alt="Avant / après de Wanissa, 12 semaines" width="1140" height="2052" loading="lazy">
-        <p class="who">Wanissa · jeune maman · 12 semaines</p>
-        <p>Elle a commencé avec un bébé qui ne faisait pas encore ses nuits. Le plus gros changement s'est fait dans son assiette : avant, des biscuits au petit-déjeuner. Aujourd'hui, c'est protéines d'abord le matin, et c'est devenu naturel pour elle.</p>
-      </article>
-      <article class="story-card">
-        <img src="/photos/elvira.jpg" alt="Avant / après d'Elvira, 8 semaines" width="766" height="1378" loading="lazy">
-        <p class="who">Elvira · maman solo · 8 semaines</p>
-        <p>Un enfant en bas âge, des études en alternance dans la restauration, des journées qui finissent tard. Certains soirs, elle venait s'entraîner à 22h, parce que la régularité était devenue une habitude. Le coaching terminé, elle a continué.</p>
-      </article>
+    <div class="how-cta">
+      <a class="btn btn-red" href="/decouverte.html">Réserve ton appel découverte</a>
+      <p class="note">Quelques questions, puis tu choisis le créneau de notre appel.</p>
     </div>
   </div>
 </section>
 
 <section id="naima" class="naima">
-  <div class="wrap stack">
-    <p class="eyebrow on-dark">Naïma · pas de poids à perdre, juste se sentir bien</p>
+  <div class="wrap">
     <h2 class="h2">« Ça fait du bien de se regarder dans le miroir. »</h2>
-    <div class="naima-grid">
+    <p class="sub">Naïma n'avait pas vraiment de poids à perdre, mais elle trouvait son corps « mou » et évitait le miroir. Fin août, je lui ai demandé si elle allait reprendre le sport après ses vacances : elle n'avait jamais arrêté.</p>
+    <div class="scroller">
       <figure>
-        <figcaption>Dernière séance, filmée sur le moment</figcaption>
         <video src="/videos/naima.mp4" poster="/videos/naima-poster.jpg" controls playsinline preload="metadata" aria-label="Vidéo de Naïma à la fin de son accompagnement"></video>
+        <figcaption>Sa dernière séance, filmée sur le moment</figcaption>
       </figure>
       <figure>
-        <figcaption>Son message, sans retouche</figcaption>
         <img src="/photos/naima-message.jpg" alt="Message de Naïma : elle n'était pas sportive, a laissé sa timidité de côté et se sent assez confiante pour aller seule à la salle" width="922" height="1500" loading="lazy">
+        <figcaption>Son message, sans retouche</figcaption>
       </figure>
-      <div class="context">
-        <p class="eyebrow on-dark">Fin août, après les vacances</p>
-        <p>Naïma n'avait pas vraiment de poids à perdre, mais elle trouvait son corps « mou » et évitait le miroir. Je lui ai demandé si elle allait reprendre le sport après ses vacances. Sa réponse : elle n'avait jamais arrêté.</p>
+      <figure class="sms">
         <img src="/photos/naima-sms-vacances.jpg" alt="Échange de SMS : « J'ai pas arrêté même en vacances » puis « j'aime bien cette nouvelle petite routine »" width="922" height="734" loading="lazy">
-      </div>
+        <figcaption>Après les vacances</figcaption>
+      </figure>
     </div>
+    <p class="swipe">Fais glisser pour voir la suite <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
   </div>
 </section>
 
-<section id="resultats">
-  <div class="wrap stack">
-    <p class="eyebrow">Résultats réels, sans retouche</p>
-    <h2 class="h2">Chacune son objectif.</h2>
-    <div class="results">
-      <figure>
-        <figcaption><p class="who">Hasna · 3 mois</p><p>Objectif : muscler les fessiers pour relisser la peau et les galber.</p></figcaption>
+<section id="resultats" class="results">
+  <div class="wrap">
+    <h2 class="h2">Elles l'ont fait.</h2>
+    <p class="sub">Des vies chargées, comme la tienne. Résultats réels, sans retouche.</p>
+    <div class="scroller">
+      <article class="result">
+        <img src="/photos/wanissa.jpg" alt="Avant / après de Wanissa, 12 semaines" width="1140" height="2052" loading="lazy">
+        <p class="who">Wanissa · 12 semaines</p>
+        <p>Jeune maman, avec un bébé qui ne faisait pas ses nuits. Aujourd'hui, protéines d'abord le matin : c'est devenu naturel pour elle.</p>
+      </article>
+      <article class="result">
+        <img src="/photos/elvira.jpg" alt="Avant / après d'Elvira, 8 semaines" width="766" height="1378" loading="lazy">
+        <p class="who">Elvira · 8 semaines</p>
+        <p>Maman solo, en alternance dans la restauration. Elle venait parfois s'entraîner à 22h, et elle a continué après le coaching.</p>
+      </article>
+      <article class="result">
         <img src="/photos/hasna.jpg" alt="Avant / après de Hasna, 1 mois puis 3 mois" width="702" height="1265" loading="lazy">
+        <p class="who">Hasna · 3 mois</p>
+        <p>Objectif : muscler les fessiers pour relisser la peau et les galber.</p>
+      </article>
+      <article class="result">
+        <img src="/photos/manon.jpg" alt="Avant / après de Manon, 8 semaines" width="745" height="1341" loading="lazy">
+        <p class="who">Manon · 8 semaines</p>
+        <p>Objectif : perte de poids.</p>
+      </article>
+    </div>
+    <p class="swipe">Fais glisser pour voir les autres <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+  </div>
+</section>
+
+<section id="histoire" style="padding-top:0">
+  <div class="wrap story-grid">
+    <div class="duo">
+      <figure>
+        <video src="/videos/nina-avant.mp4" poster="/videos/nina-avant-poster.jpg" autoplay muted loop playsinline aria-label="Nina avant sa transformation"></video>
+        <figcaption>Avant</figcaption>
       </figure>
       <figure>
-        <figcaption><p class="who">Manon · 8 semaines</p><p>Objectif : perte de poids.</p></figcaption>
-        <img src="/photos/manon.jpg" alt="Avant / après de Manon, 8 semaines" width="745" height="1341" loading="lazy">
+        <video src="/videos/nina-apres.mp4" poster="/videos/nina-apres-poster.jpg" autoplay muted loop playsinline aria-label="Nina aujourd'hui"></video>
+        <figcaption>Aujourd'hui · −30 kg</figcaption>
       </figure>
+    </div>
+    <div class="story">
+      <h2 class="h2">J'ai été à ta place.</h2>
+      <p>J'ai moi-même connu les pertes et les reprises de poids, jusqu'à dépasser les 100 kilos. Moi qui adorais la mode, je ne m'habillais plus que pour me cacher. J'évitais les miroirs parce que je ne me reconnaissais plus.</p>
+      <p>Être accompagnée par un coach m'a aidée à devenir régulière et à progresser. Mais en dehors des séances, je n'avais ni soutien ni accompagnement alimentaire. J'aurais aimé être guidée aussi dans mon quotidien.</p>
+      <details class="more">
+        <summary>Lire mon histoire</summary>
+        <p>J'ai repris le sport et changé mon alimentation, avec des progrès, mais aussi des restrictions et des périodes où je perdais ma régularité. Petit à petit, j'ai appris à comprendre les besoins de mon corps. C'est ce qui m'a permis d'installer de nouvelles habitudes et de retrouver le plaisir de manger et de m'entraîner.</p>
+        <p>Ce sont ensuite les femmes autour de moi qui m'ont fait prendre conscience du chemin parcouru. Elles me disaient que mon histoire les motivait, puis elles m'ont demandé de les coacher. Encore ingénieure d'affaires à ce moment-là, je me suis prise de passion pour cet accompagnement et j'ai décidé de me former pour en faire mon métier.</p>
+      </details>
+      <p class="mission">Avec Her Process, je veux apporter ce soutien qui m'a manqué et aider d'autres femmes à se sentir mieux dans leur corps, à trouver le rythme qui leur convient, à comprendre ce qu'elles font et à retrouver confiance en elles.</p>
     </div>
   </div>
 </section>
 
-<section id="faq" class="faq" style="padding-top:0">
-  <div class="wrap stack">
-    <p class="eyebrow">Questions fréquentes</p>
+<section id="faq" class="faq" >
+  <div class="wrap">
     <h2 class="h2">Ce qu'on me demande souvent.</h2>
-    <div>
+    <div class="list">
       <details><summary>Je débute complètement, est-ce que c'est pour moi ?</summary><p>Oui. La majorité des femmes que j'accompagne ne sont pas sportives quand elles commencent. Tout part de ton niveau, de ta condition physique et de tes éventuelles douleurs. Tu n'as pas besoin d'être prête : mon rôle est de t'accompagner là où tu en es aujourd'hui.</p></details>
       <details><summary>Combien coûte l'accompagnement ?</summary><p>Le tarif dépend de ta formule : nombre de séances, en présentiel ou en visio. Je te présente mes tarifs lors de notre premier appel, une fois que je connais ta situation.</p></details>
       <details><summary>Je n'habite pas à Lille, est-ce possible ?</summary><p>Oui. Tes séances peuvent se faire en visio, chez toi ou dans ta salle de sport. J'adapte ton programme au matériel que tu as, même sans machine. Le suivi au quotidien avec l'application est le même.</p></details>
@@ -503,11 +475,9 @@ footer p+p{margin-top:4px;opacity:.85}
 
 <section id="rdv" class="final">
   <div class="wrap">
-    <p class="eyebrow on-dark">On commence ?</p>
     <h2 class="h2">Ton premier pas : un appel pour faire connaissance.</h2>
     <p>Réponds à quelques questions, puis choisis le créneau de notre appel. Tu me parles de ton objectif, je t'explique comment je travaille et je te présente mes tarifs.</p>
     <a class="btn btn-light" href="/decouverte.html">Réserve ton appel découverte</a>
-    <p class="hero-note">Quelques questions, puis tu choisis le créneau de notre appel.</p>
   </div>
 </section>
 
@@ -520,5 +490,13 @@ footer p+p{margin-top:4px;opacity:.85}
   </div>
 </footer>
 
+<script>
+document.querySelectorAll('.flip').forEach(function(card){
+  card.addEventListener('click', function(){
+    var on = card.classList.toggle('is-flipped');
+    card.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+});
+</script>
 </body>
 </html>
