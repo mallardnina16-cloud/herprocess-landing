@@ -225,6 +225,7 @@ footer p+p{margin-top:4px;opacity:.85}
   *{transition:none!important;scroll-behavior:auto!important}
 }
 </style>
+<script src="/js/ph.js"></script>
 </head>
 <body>
 
@@ -498,8 +499,38 @@ document.querySelectorAll('.flip').forEach(function(card){
   card.addEventListener('click', function(){
     var on = card.classList.toggle('is-flipped');
     card.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) hpTrack('carte_retournee', {etape: card.querySelector('.front .ttl').textContent});
   });
 });
+document.querySelectorAll('a[href="/decouverte.html"]').forEach(function(a){
+  a.addEventListener('click', function(){
+    var sec = a.closest('section');
+    hpTrack('clic_reserver_appel', {emplacement: sec ? (sec.id || sec.className) : 'en-tete'});
+  });
+});
+var story = document.querySelector('.more');
+if (story) story.addEventListener('toggle', function(){ if (story.open) hpTrack('histoire_depliee'); });
+document.querySelectorAll('.faq details').forEach(function(d){
+  d.addEventListener('toggle', function(){ if (d.open) hpTrack('faq_ouverte', {question: d.querySelector('summary').textContent}); });
+});
+var nv = document.querySelector('#naima video');
+if (nv) nv.addEventListener('play', function(){ hpTrack('video_naima_lue'); }, {once: true});
+document.querySelectorAll('.scroller, .cards').forEach(function(sc){
+  sc.addEventListener('scroll', function(){
+    var sec = sc.closest('section');
+    hpTrack('defilement_horizontal', {section: sec ? sec.id : ''});
+  }, {once: true, passive: true});
+});
+if ('IntersectionObserver' in window) {
+  var seen = {};
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      var id = en.target.id;
+      if (en.isIntersecting && id && !seen[id]) { seen[id] = 1; hpTrack('section_vue', {section: id}); io.unobserve(en.target); }
+    });
+  }, {threshold: 0.35});
+  document.querySelectorAll('main section[id]').forEach(function(sec){ io.observe(sec); });
+}
 </script>
 </body>
 </html>

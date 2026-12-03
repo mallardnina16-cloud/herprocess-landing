@@ -57,6 +57,7 @@ textarea{min-height:96px;resize:vertical}
 .calendly-inline-widget{min-width:280px;height:1000px;margin-top:20px}
 @media (min-width:720px){.intro{padding:40px 0 56px}.calendly-inline-widget{height:760px}}
 </style>
+<script src="/js/ph.js"></script>
 </head>
 <body>
 
@@ -86,7 +87,7 @@ textarea{min-height:96px;resize:vertical}
 
   <fieldset>
     <legend><span class="num">1.</span>Comment t'appelles-tu ?</legend>
-    <input type="text" name="first_name" id="first_name" autocomplete="given-name" placeholder="Ton prénom" aria-label="Ton prénom" required maxlength="80">
+    <input type="text" data-ph-mask name="first_name" id="first_name" autocomplete="given-name" placeholder="Ton prénom" aria-label="Ton prénom" required maxlength="80">
     <p class="error" id="err-first_name" hidden>Indique ton prénom pour continuer.</p>
   </fieldset>
 
@@ -164,6 +165,16 @@ textarea{min-height:96px;resize:vertical}
 (function(){
   var CALENDLY = 'https://calendly.com/mallardnina16/30min';
   var form = document.getElementById('questionnaire');
+  var started = false;
+  form.addEventListener('input', function(){ if (!started){ started = true; hpTrack('questionnaire_commence'); } });
+  form.addEventListener('change', function(){ if (!started){ started = true; hpTrack('questionnaire_commence'); } });
+  var intro = document.querySelector('.intro video');
+  if (intro) intro.addEventListener('play', function(){ hpTrack('video_nina_lue'); }, {once: true});
+  window.addEventListener('message', function(e){
+    if (e.origin !== 'https://calendly.com' || !e.data || typeof e.data.event !== 'string') return;
+    if (e.data.event === 'calendly.date_and_time_selected') hpTrack('calendly_creneau_choisi');
+    if (e.data.event === 'calendly.event_scheduled') hpTrack('rdv_reserve');
+  });
 
   form.querySelectorAll('input[data-other]').forEach(function(cb){
     cb.addEventListener('change', function(){
@@ -178,6 +189,7 @@ textarea{min-height:96px;resize:vertical}
   function checked(name){ return Array.prototype.map.call(form.querySelectorAll('input[name="'+name+'"]:checked'), function(i){ return i.value; }); }
 
   function showCalendly(firstName){
+    hpTrack('calendly_affiche');
     form.hidden = true;
     var after = document.getElementById('after');
     after.hidden = false;
@@ -202,6 +214,7 @@ textarea{min-height:96px;resize:vertical}
     if (!firstName){ document.getElementById('err-first_name').hidden = false; ok = false; }
     if (!priorities.length){ document.getElementById('err-priorities').hidden = false; ok = false; }
     if (!ok){
+      hpTrack('questionnaire_incomplet');
       var firstErr = form.querySelector('.error:not([hidden])');
       firstErr.parentElement.scrollIntoView({behavior:'smooth', block:'center'});
       return;
@@ -219,6 +232,7 @@ textarea{min-height:96px;resize:vertical}
       message: form.message.value.trim(),
       website: form.website.value
     };
+    hpTrack('questionnaire_envoye', {priorites: priorities, commencer: payload.start_when});
     var btn = document.getElementById('submit');
     btn.disabled = true;
     btn.textContent = 'Envoi…';
