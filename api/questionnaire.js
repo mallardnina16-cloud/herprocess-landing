@@ -29,6 +29,7 @@ module.exports = async (req, res) => {
 
   const row = {
     first_name: str(body.first_name, 80),
+    phone: str(body.phone, 30),
     priorities: list(body.priorities),
     priorities_other: str(body.priorities_other, 300),
     tried: list(body.tried),
@@ -36,10 +37,15 @@ module.exports = async (req, res) => {
     tried_details: str(body.tried_details, 2000),
     needs: list(body.needs),
     start_when: str(body.start_when, 200),
+    source: str(body.source, 100),
+    source_other: str(body.source_other, 300),
     message: str(body.message, 2000),
   };
   if (!row.first_name || !row.priorities.length) {
     return res.status(400).json({ error: "Prénom et priorité requis" });
+  }
+  if (!/^[+0-9 .\-()]{9,30}$/.test(row.phone) || row.phone.replace(/\D/g, "").length < 9) {
+    return res.status(400).json({ error: "Numéro de téléphone requis" });
   }
 
   const results = { saved: false, emailed: false };
@@ -72,10 +78,11 @@ module.exports = async (req, res) => {
       : "";
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#211B1B;line-height:1.5">
     <h2 style="color:#8A1019;margin:0 0 16px">Nouveau questionnaire : ${esc(row.first_name)}</h2>
+    <p style="margin:0 0 14px"><strong>Téléphone</strong><br><a href="tel:${esc(row.phone.replace(/[^+0-9]/g, ""))}" style="color:#8A1019">${esc(row.phone)}</a></p>
     ${line("Priorités", row.priorities)}${line("Autre priorité", row.priorities_other)}
     ${line("Déjà essayé", row.tried)}${line("Autre chose essayée", row.tried_other)}${line("Ce qui a aidé ou manqué", row.tried_details)}
-    ${line("Besoins", row.needs)}${line("Quand commencer", row.start_when)}${line("Message", row.message)}
-    <p style="color:#6B5A52;font-size:13px;margin-top:20px">Elle va maintenant choisir son créneau sur Calendly.</p>
+    ${line("Besoins", row.needs)}${line("Quand commencer", row.start_when)}${line("M'a connue par", row.source)}${line("Précision", row.source_other)}${line("Message", row.message)}
+    <p style="color:#6B5A52;font-size:13px;margin-top:20px">Elle va maintenant choisir son créneau sur Calendly. Retrouve toutes les demandes dans ton espace coach, page « Demandes ».</p>
   </div>`;
 
   try {

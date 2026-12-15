@@ -40,8 +40,8 @@ legend{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20
 .opt:hover{border-color:var(--sand)}
 .opt input{margin:2px 0 0;width:18px;height:18px;accent-color:var(--rose);flex-shrink:0}
 .opt:has(input:checked){border-color:var(--rose);background:#FBF3F2}
-input[type=text],textarea{width:100%;font:inherit;color:var(--ink);padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
-input[type=text]:focus,textarea:focus{outline:none;border-color:var(--rose)}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;color:var(--ink);padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+input[type=text]:focus,input[type=tel]:focus,textarea:focus{outline:none;border-color:var(--rose)}
 .opt:focus-within{outline:2px solid var(--rose);outline-offset:2px}
 textarea{min-height:96px;resize:vertical}
 .other{margin-top:8px}
@@ -54,6 +54,8 @@ textarea{min-height:96px;resize:vertical}
 .after{padding:40px 0 64px}
 .after h2{font-weight:800;font-size:clamp(26px,5vw,34px);line-height:1.1;color:var(--wine);margin-bottom:10px}
 .after p{color:var(--taupe)}
+.send-error{margin-top:18px;padding:16px 18px;border:1.5px solid var(--rose);border-radius:12px;background:#FBF3F2;color:var(--ink);line-height:1.5}
+.send-error a{color:var(--wine);font-weight:700}
 .calendly-inline-widget{min-width:280px;height:1000px;margin-top:20px}
 @media (min-width:720px){.intro{padding:40px 0 56px}.calendly-inline-widget{height:760px}}
 </style>
@@ -92,7 +94,14 @@ textarea{min-height:96px;resize:vertical}
   </fieldset>
 
   <fieldset>
-    <legend><span class="num">2.</span>Qu'aimerais-tu travailler en priorité ?</legend>
+    <legend><span class="num">2.</span>Ton numéro de téléphone</legend>
+    <p class="hint">Pour te rappeler si tu ne trouves pas de créneau qui te convient. Il ne sert à rien d'autre.</p>
+    <input type="tel" data-ph-mask name="phone" id="phone" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" aria-label="Ton numéro de téléphone" required maxlength="30">
+    <p class="error" id="err-phone" hidden>Indique un numéro de téléphone valide pour continuer.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="num">3.</span>Qu'aimerais-tu travailler en priorité ?</legend>
     <p class="hint">Plusieurs réponses possibles.</p>
     <div class="opts">
       <label class="opt"><input type="checkbox" name="priorities" value="Perdre du poids">Perdre du poids</label>
@@ -107,7 +116,7 @@ textarea{min-height:96px;resize:vertical}
   </fieldset>
 
   <fieldset>
-    <legend><span class="num">3.</span>Qu'as-tu déjà essayé pour atteindre cet objectif ?</legend>
+    <legend><span class="num">4.</span>Qu'as-tu déjà essayé pour atteindre cet objectif ?</legend>
     <p class="hint">Plusieurs réponses possibles.</p>
     <div class="opts">
       <label class="opt"><input type="checkbox" name="tried" value="Faire du sport seule, à la maison ou en salle">Faire du sport seule, à la maison ou en salle</label>
@@ -123,7 +132,7 @@ textarea{min-height:96px;resize:vertical}
   </fieldset>
 
   <fieldset>
-    <legend><span class="num">4.</span>Aujourd'hui, de quoi aurais-tu le plus besoin ?</legend>
+    <legend><span class="num">5.</span>Aujourd'hui, de quoi aurais-tu le plus besoin ?</legend>
     <p class="hint">Plusieurs réponses possibles.</p>
     <div class="opts">
       <label class="opt"><input type="checkbox" name="needs" value="Savoir quoi faire pendant mes séances">Savoir quoi faire pendant mes séances</label>
@@ -135,7 +144,7 @@ textarea{min-height:96px;resize:vertical}
   </fieldset>
 
   <fieldset>
-    <legend><span class="num">5.</span>Quand envisages-tu de commencer ?</legend>
+    <legend><span class="num">6.</span>Quand envisages-tu de commencer ?</legend>
     <div class="opts">
       <label class="opt"><input type="radio" name="start_when" value="Dès que possible">Dès que possible</label>
       <label class="opt"><input type="radio" name="start_when" value="Dans le mois qui vient">Dans le mois qui vient</label>
@@ -145,12 +154,29 @@ textarea{min-height:96px;resize:vertical}
   </fieldset>
 
   <fieldset>
-    <legend><span class="num">6.</span>Y a-t-il quelque chose que tu aimerais me dire avant notre échange ?</legend>
+    <legend><span class="num">7.</span>Comment m'as-tu connue ?</legend>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="source" value="Recherche Google">Recherche Google</label>
+      <label class="opt"><input type="radio" name="source" value="Instagram">Instagram</label>
+      <label class="opt"><input type="radio" name="source" value="TikTok">TikTok</label>
+      <label class="opt"><input type="radio" name="source" value="Snapchat">Snapchat</label>
+      <label class="opt"><input type="radio" name="source" value="Une amie ou un proche">Une amie ou un proche</label>
+      <label class="opt"><input type="radio" name="source" value="Autre" data-other="source_other">Autre</label>
+    </div>
+    <input type="text" class="other" name="source_other" id="source_other" placeholder="Précise ici" aria-label="Autre façon de me connaître" maxlength="300" hidden>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="num">8.</span>Y a-t-il quelque chose que tu aimerais me dire avant notre échange ?</legend>
     <p class="hint">Facultatif. Quelques mots suffisent.</p>
     <textarea name="message" id="message" aria-label="Ton message" maxlength="2000"></textarea>
   </fieldset>
 
   <button class="btn" type="submit" id="submit">Choisir le créneau de notre appel</button>
+  <div class="send-error" id="send-error" role="alert" hidden>
+    <p>Oups, tes réponses ne sont pas parties à cause d'un souci technique. Appuie de nouveau sur le bouton pour réessayer.</p>
+    <p style="margin-top:10px">Si ça ne marche toujours pas, tu peux <a href="#" id="skip-to-calendly">choisir directement ton créneau</a>. On fera le point pendant l'appel.</p>
+  </div>
 </form>
 
 <section class="after" id="after" hidden>
@@ -184,6 +210,9 @@ textarea{min-height:96px;resize:vertical}
     });
   });
   document.getElementById('first_name').addEventListener('input', function(){ document.getElementById('err-first_name').hidden = true; });
+  document.getElementById('phone').addEventListener('input', function(){ document.getElementById('err-phone').hidden = true; });
+  // Numéro accepté : au moins 9 chiffres, avec éventuellement +, espaces, points, tirets ou parenthèses.
+  function phoneOk(v){ return /^[+0-9 .\-()]{9,30}$/.test(v) && v.replace(/\D/g, '').length >= 9; }
   form.querySelectorAll('input[name=priorities]').forEach(function(cb){ cb.addEventListener('change', function(){ document.getElementById('err-priorities').hidden = true; }); });
 
   function checked(name){ return Array.prototype.map.call(form.querySelectorAll('input[name="'+name+'"]:checked'), function(i){ return i.value; }); }
@@ -209,9 +238,11 @@ textarea{min-height:96px;resize:vertical}
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var firstName = form.first_name.value.trim();
+    var phone = form.phone.value.trim();
     var priorities = checked('priorities');
     var ok = true;
     if (!firstName){ document.getElementById('err-first_name').hidden = false; ok = false; }
+    if (!phoneOk(phone)){ document.getElementById('err-phone').hidden = false; ok = false; }
     if (!priorities.length){ document.getElementById('err-priorities').hidden = false; ok = false; }
     if (!ok){
       hpTrack('questionnaire_incomplet');
@@ -220,8 +251,10 @@ textarea{min-height:96px;resize:vertical}
       return;
     }
     var start = form.querySelector('input[name=start_when]:checked');
+    var source = form.querySelector('input[name=source]:checked');
     var payload = {
       first_name: firstName,
+      phone: phone,
       priorities: priorities,
       priorities_other: priorities.indexOf('Autre') > -1 ? form.priorities_other.value.trim() : '',
       tried: checked('tried'),
@@ -229,16 +262,39 @@ textarea{min-height:96px;resize:vertical}
       tried_details: form.tried_details.value.trim(),
       needs: checked('needs'),
       start_when: start ? start.value : '',
+      source: source ? source.value : '',
+      source_other: source && source.value === 'Autre' ? form.source_other.value.trim() : '',
       message: form.message.value.trim(),
       website: form.website.value
     };
-    hpTrack('questionnaire_envoye', {priorites: priorities, commencer: payload.start_when});
     var btn = document.getElementById('submit');
+    var sendError = document.getElementById('send-error');
+    var label = btn.textContent;
     btn.disabled = true;
     btn.textContent = 'Envoi…';
+    sendError.hidden = true;
+    // Calendly ne s'affiche que si les réponses sont bien arrivées.
+    // Sinon, message d'erreur : la visiteuse peut réessayer ou passer quand même au créneau.
     fetch('/api/questionnaire', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(payload)})
-      .catch(function(){})
-      .then(function(){ showCalendly(firstName); });
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return r.ok && (d.saved || d.emailed); }); })
+      .catch(function(){ return false; })
+      .then(function(sent){
+        if (sent){
+          hpTrack('questionnaire_envoye', {priorites: priorities, commencer: payload.start_when, source: payload.source});
+          showCalendly(firstName);
+          return;
+        }
+        hpTrack('questionnaire_echec');
+        btn.disabled = false;
+        btn.textContent = label;
+        sendError.hidden = false;
+        sendError.scrollIntoView({behavior:'smooth', block:'center'});
+      });
+  });
+  document.getElementById('skip-to-calendly').addEventListener('click', function(e){
+    e.preventDefault();
+    hpTrack('questionnaire_echec_passe');
+    showCalendly(form.first_name.value.trim());
   });
 })();
 </script>
